@@ -1,0 +1,343 @@
+/* Case-study page template: header, numbered sections, steps, screens, next-project band.
+   Colors/fonts come from tokens in styles.css. Classes are prefixed cs-. */
+
+.cs-page {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ---------- Header: uses the shared .page-hero classes (styles/home.css); only the details row is here ---------- */
+.cs-meta {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  justify-content: start;
+  margin: 2.5rem 0 0;
+}
+.cs-meta dt {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.12em;
+  color: var(--muted-foreground);
+}
+.cs-meta dd {
+  margin: 0.8rem 0 0;
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+@media (max-width: 800px) {
+  .cs-meta {
+    grid-template-columns: repeat(2, auto);
+    row-gap: 1.25rem;
+  }
+}
+
+/* ---------- Body ---------- */
+.cs-body {
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+}
+.cs-body > * + * {
+  margin-top: clamp(4rem, 9vw, 8rem);
+}
+.cs-eyebrow {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+.cs-heading {
+  margin: 1rem 0 0 25%;
+  font-weight: 500;
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.cs-cols {
+  display: grid;
+  grid-template-columns: 25% minmax(0, 36fr) minmax(0, 33fr);
+  column-gap: 3%;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.cs-text {
+  grid-column: 2;
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+.cs-text p,
+.cs-note p {
+  margin: 0 0 1em;
+  white-space: pre-line;
+}
+.cs-text h4 {
+  margin: 2em 0 0.6em;
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.cs-text h4:first-child {
+  margin-top: 0;
+}
+.cs-text ul {
+  margin: 0 0 1em;
+  padding-left: 1.1em;
+}
+.cs-text li {
+  margin-bottom: 0.35em;
+}
+.cs-note {
+  grid-column: 3;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  max-width: 22rem;
+}
+.cs-side-image,
+.cs-cols .cs-placeholder {
+  grid-column: 3;
+  width: 100%;
+  display: block;
+}
+.cs-side-image {
+  height: auto;
+}
+.cs-cols .cs-placeholder {
+  aspect-ratio: 4 / 3;
+}
+
+.cs-steps {
+  list-style: none;
+  margin: clamp(2.5rem, 5vw, 4.5rem) 0 0 25%;
+  padding: 0;
+  display: grid;
+  column-gap: 1.5rem;
+}
+.cs-steps li {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+.cs-step-num {
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+.cs-steps h3 {
+  margin: 0.5rem 0 0;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  letter-spacing: -0.015em;
+}
+.cs-steps p {
+  margin: 2.5rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+.cs-screens {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.cs-screens .is-full {
+  grid-column: span 12;
+}
+.cs-screens .is-half {
+  grid-column: span 6;
+}
+.cs-screens .is-third {
+  grid-column: span 4;
+}
+.cs-screens .is-quarter {
+  grid-column: span 3;
+}
+.cs-screens img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cs-screens .cs-placeholder.is-full {
+  aspect-ratio: 1.9 / 1;
+}
+.cs-screens .cs-placeholder.is-half {
+  aspect-ratio: 1.3 / 1;
+}
+.cs-screens .cs-placeholder.is-third,
+.cs-screens .cs-placeholder.is-quarter {
+  aspect-ratio: 0.55 / 1;
+}
+
+.cs-placeholder {
+  border: 1px dashed var(--muted-foreground);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  padding: 1rem;
+}
+
+@media (max-width: 800px) {
+  .cs-heading,
+  .cs-steps {
+    margin-left: 0;
+  }
+  .cs-cols {
+    display: block;
+  }
+  .cs-cols > * + * {
+    margin-top: 1.5rem;
+  }
+  /* Phones: half-width images fill the row; small screens go two per row. */
+  .cs-screens .is-half {
+    grid-column: span 12;
+  }
+  .cs-screens .is-third,
+  .cs-screens .is-quarter {
+    grid-column: span 6;
+  }
+  /* A block made only of small screens becomes one swipeable row, so it does not stack into a very long page. */
+  .cs-screens--swipe {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cs-screens--swipe::-webkit-scrollbar {
+    display: none;
+  }
+  .cs-screens--swipe > * {
+    min-width: 0;
+    flex: 0 0 64%;
+    scroll-snap-align: start;
+  }
+  .cs-screens--swipe > .is-half {
+    flex-basis: 90%;
+  }
+  .cs-steps {
+    grid-template-columns: 1fr !important;
+    row-gap: 1.5rem;
+  }
+}
+
+/* ---------- Abstract: tinted band right under the title ---------- */
+.cs-abstract {
+  margin-inline: calc(-1 * var(--gutter));
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter);
+  background: var(--muted);
+  color: var(--surface-dark);
+}
+.cs-abstract dl {
+  margin: 0 0 0 25%;
+}
+.cs-abstract dl > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.cs-abstract dl > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  column-gap: 2rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--border);
+}
+.cs-abstract dl > div:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.cs-abstract dt {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  padding-top: 0.35rem;
+}
+.cs-abstract dd {
+  margin: 0;
+  max-width: 46rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.45;
+}
+@media (max-width: 800px) {
+  .cs-abstract dl {
+    margin-left: 0;
+  }
+  .cs-abstract dl > div {
+    grid-template-columns: 1fr;
+    row-gap: 0.4rem;
+  }
+}
+
+/* ---------- Next project + back strip ---------- */
+.cs-next {
+  background: var(--surface-dark);
+  color: var(--surface-dark-foreground);
+  padding: 2.25rem var(--gutter) clamp(3rem, 6vw, 5rem);
+}
+.cs-next-label {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.cs-next-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  color: inherit;
+  text-decoration: none;
+}
+.cs-next-image {
+  aspect-ratio: 1.3 / 1;
+  background: #0b1511;
+  overflow: hidden;
+}
+.cs-next-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cs-next-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.cs-next-copy h2 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5.6vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  max-width: 9ch;
+}
+.cs-next-meta {
+  margin: 1.5rem 0 0;
+  font-size: var(--text-sm);
+}
+.cs-next-cta {
+  color: var(--accent);
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 500;
+}
+.cs-back {
+  background: var(--surface-dark);
+  color: var(--surface-dark-foreground);
+  padding: 0 var(--gutter) 2.25rem;
+  font-size: var(--text-sm);
+}
+.cs-back a {
+  color: inherit;
+  text-decoration: none;
+}
+.cs-back a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 800px) {
+  .cs-next-grid {
+    display: block;
+  }
+  .cs-next-copy {
+    margin-top: 1.5rem;
+  }
+}

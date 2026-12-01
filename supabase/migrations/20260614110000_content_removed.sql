@@ -1,0 +1,1 @@
+-- Content-only migration (one case study row). Data is not included in this showcase copy.
